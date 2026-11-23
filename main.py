@@ -4,77 +4,111 @@ from graphics import *
 
 
 
-def create_buttons(width, height,color,xloc,yloc,win):
+def create_buttons(width, height,color,xloc,yloc,label,win):
     rec = Rectangle(Point(xloc - width//2 ,yloc - height//2 ), Point(xloc + width//2 , yloc + height//2))
     rec.setFill(color)
     rec.setOutline("white")
     rec.draw(win)
     
-    text1 = Text(Point(400,200), "Take a note")
-    text1.setTextColor("white")
-    text1.setFace("times roman")
-    text1.setSize(18)
-    text1.draw(win)
+    text = Text(Point(xloc,yloc), label)
+    text.setTextColor("white")
+    text.setFace("times roman")
+    text.setSize(18)
+    text.draw(win)
     
-    text2 = Text(Point(400,300), "View saved notes")
-    text2.setTextColor("white")
-    text2.setFace("times roman")
-    text2.setSize(18)
-    text2.draw(win)
-    
-    text3 = Text(Point(400,400), "Take a quiz")
-    text3.setTextColor("white")
-    text3.setFace("times roman")
-    text3.setSize(18)
-    text3.draw(win)
-    
-    text4 = Text(Point(400,500), "See progress")
-    text4.setTextColor("white")
-    text4.setFace("times roman")
-    text4.setSize(18)
-    text4.draw(win)
-    
-    text5 = Text(Point(400,600), "Reminder of due dates")
-    text5.setTextColor("white")
-    text5.setFace("times roman")
-    text5.setSize(18)
-    text5.draw(win)
     return rec
 
 
 
+def create_title(xloc,yloc,message,size,color,win):
+    title = Text(Point(xloc, yloc), message)
+    title.setSize(size)
+    title.setTextColor(color)
+    title.setStyle("italic")
+    title.setFace("times roman")
+    title.draw(win)
 
-def main():
+    return title
+
+
+
+
+def welcome_screen():
+    welcome_win = GraphWin( "Welcome to your personal study assistance",1000,700)
+    background = Image(Point(500, 350),"Welcome_background.png")
+    background.draw(welcome_win)
     
-    win = GraphWin( "Studdy Buddy" , 1000, 700)
+    create_title(480,180,"WELCOME TO STUDY BUDDY",32,"purple",welcome_win)
+    create_title(480,260,"Your personal study assistant",32,"purple",welcome_win)
+    
+    create_buttons(250,60,"light blue",480,350,"Get started →",welcome_win)
+    
+    pt = welcome_win.getMouse()
+    x = pt.getX()
+    y = pt.getY()
+    
+    started = False
+
+    while not started:
+        pt = welcome_win.getMouse()
+        x = pt.getX()
+        y = pt.getY()
+
+        if 355 <= x <= 605 and 320 <= y <= 380:
+            started = True
+
+    welcome_win.close()
+    
+    
+    
+
+def main_screen():
+    win = GraphWin( "Study Buddy" , 1000, 700)
     
     background = Image(Point(500, 350), "background.png")
     background.draw(win)
     
     
-    tl = Text(Point(400,30), "Study buddy")
-    tl.setSize(32)
-    tl.setTextColor("purple")
-    tl.setStyle("italic")
-    tl.setFace("times roman")
-    tl.draw(win)
+    create_title(400,30,"Study Buddy",32,"purple",win)
+    create_title(400,80,"Your personal assistance",32,"purple",win)
     
     
-    tl2 = Text(Point(400,80), "Your personal assistance")
-    tl2.setSize(28)
-    tl2.setTextColor(color_rgb(45,40,65))
-    tl2.setStyle("italic")
-    tl2.setFace("times roman")
-    tl2.draw(win)
+    buttons = []
+    buttons.append(create_buttons(250, 60, "light blue", 400, 200,"Take a note", win))
+    buttons.append(create_buttons(250, 60, "light blue", 400, 300,"View saved notes", win))
+    buttons.append(create_buttons(250, 60, "light blue", 400, 400,"Take a quiz", win))
+    buttons.append(create_buttons(250, 60, "light blue", 400, 500,"See progress", win))
+    buttons.append(create_buttons(250, 60, "light blue", 400, 600,"Reminder of due dates", win))
+
+
+
+def note_screen():
+    
+    
+    
+def saved_notes_screen():
+    
+    
+    
+def quiz_screen():
     
 
-    buttons = []
-    buttons.append(create_buttons(250, 60, "light blue", 400, 200, win))
-    buttons.append(create_buttons(250, 60, "light blue", 400, 300, win))
-    buttons.append(create_buttons(250, 60, "light blue", 400, 400, win))
-    buttons.append(create_buttons(250, 60, "light blue", 400, 500, win))
-    buttons.append(create_buttons(250, 60, "light blue", 400, 600, win))
+
+def progress_screen():
     
+    
+    
+def reminder_screen():
+
+def main():
+    
+    welcome_screen()
+    main_screen()
+
+
+
+    
+
 
 
 
