@@ -3,7 +3,6 @@ from graphics import *
 
 
 
-
 def create_buttons(width, height,color,xloc,yloc,label,win):
     rec = Rectangle(Point(xloc - width//2 ,yloc - height//2 ), Point(xloc + width//2 , yloc + height//2))
     rec.setFill(color)
@@ -43,9 +42,9 @@ def welcome_screen():
     
     create_buttons(250,60,"light blue",480,350,"Get started →",welcome_win)
     
-    pt = welcome_win.getMouse()
-    x = pt.getX()
-    y = pt.getY()
+#     pt = welcome_win.getMouse()
+#     x = pt.getX()
+#     y = pt.getY()
     
     started = False
 
@@ -62,7 +61,7 @@ def welcome_screen():
     
     
 
-def main_screen():
+def menu_screen():
     win = GraphWin( "Study Buddy" , 1000, 700)
     
     background = Image(Point(500, 350), "background.png")
@@ -79,32 +78,62 @@ def main_screen():
     buttons.append(create_buttons(250, 60, "light blue", 400, 400,"Take a quiz", win))
     buttons.append(create_buttons(250, 60, "light blue", 400, 500,"See progress", win))
     buttons.append(create_buttons(250, 60, "light blue", 400, 600,"Reminder of due dates", win))
+    
+    while True:
+        pt = win.getMouse()
+        x = pt.getX()
+        y = pt.getY()
+
+        if 275 <= x <= 525 and 170 <= y <= 230:
+            win.close()
+            note_screen()
+            return
+
+        elif 275 <= x <= 525 and 270 <= y <= 330:
+            win.close()
+            saved_notes_screen()
+            return
+
+        elif 275 <= x <= 525 and 370 <= y <= 430:
+            win.close()
+            quiz_screen()
+            return
+
+        elif 275 <= x <= 525 and 470 <= y <= 530:
+            win.close()
+            progress_screen()
+            return
+
+        elif 275 <= x <= 525 and 570 <= y <= 630:
+            win.close()
+            reminder_screen()
+            return
 
 
 
-def note_screen():
-    
-    
-    
-def saved_notes_screen():
-    
-    
-    
-def quiz_screen():
-    
-
-
-def progress_screen():
-    
-    
-    
-def reminder_screen():
+# def note_screen():
+#     
+#     
+#     
+# def saved_notes_screen():
+#     
+#     
+#     
+# def quiz_screen():
+#     
+# 
+# 
+# def progress_screen():
+#     
+#     
+#     
+# def reminder_screen():
 
 def main():
     
     welcome_screen()
-    main_screen()
-
+    menu_screen()
+    note_screen()
 
 
     
