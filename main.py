@@ -55,10 +55,41 @@ def welcome_screen():
             started = True
 
     welcome_win.close()
+def quiz_screen():    
+    quiz_win = GraphWin("Quiz", 1000,700)
+    background = Image(Point(500, 350), "Quiz_Background.png")
+    background.draw(quiz_win)
     
     
+    buttons = []
+    buttons.append(create_buttons(150, 60, "light blue", 200, 600,"Level 1", quiz_win))
+    buttons.append(create_buttons(150, 60, "light blue", 500, 600,"Level 2", quiz_win))
+    buttons.append(create_buttons(150, 60, "light blue", 800, 600,"Level 3", quiz_win))
     
+    while True:
+        pt = quiz_win.getMouse()
+        x = pt.getX()
+        y = pt.getY()
 
+        if 124.5 <= x <= 275.5 and 570 <= y <= 630:
+            quiz_win.close()
+            level_1_screen()
+            return
+
+        elif 424.5 <= x <= 575.5 and 570 <= y <= 630:
+            quiz_win.close()
+            level_2_screen()
+            return
+        
+        elif 724.5 <= x <= 875.5 and 570 <= y <= 630:
+            quiz_win.close()
+            level_3_screen()
+            return
+    
+#def level_1():
+#def level_2():
+#def level_3():
+    
 def menu_screen():
     win = GraphWin( "Study Buddy" , 1000, 700)
     
@@ -185,7 +216,7 @@ def note_screen():
 
 
 # def quiz_screen():
-#     
+   
 # 
 # 
 # def progress_screen():
@@ -199,6 +230,7 @@ def main():
     welcome_screen()
     menu_screen()
     note_screen()
+    quiz_screen()
 
 
     
