@@ -1,5 +1,5 @@
 from graphics import *
-
+import tkinter as tk
 
 
 
@@ -42,9 +42,7 @@ def welcome_screen():
     
     create_buttons(250,60,"light blue",480,350,"Get started →",welcome_win)
     
-#     pt = welcome_win.getMouse()
-#     x = pt.getX()
-#     y = pt.getY()
+
     
     started = False
 
@@ -111,14 +109,81 @@ def menu_screen():
 
 
 
-# def note_screen():
-#     
-#     
-#     
-# def saved_notes_screen():
-#     
-#     
-#     
+def note_screen():
+    note_win = GraphWin("Study Buddy - Take a Note", 1000, 700)
+    note_win.setBackground("white")
+    
+    create_title(500, 40, "Take a Note", 30, "purple", note_win)
+    
+    title_label = Text(Point(100, 110), "Note Title:")
+    title_label.setSize(14)
+    title_label.draw(note_win)
+    
+    title_entry = Entry(Point(500, 110), 40)
+    title_entry.draw(note_win)
+    
+    # Visual border for the note area
+    note_box = Rectangle(Point(100, 160), Point(900, 580))
+    note_box.setOutline("light gray")
+    note_box.setFill("white")
+    note_box.draw(note_win)
+    
+    # Embed a native Tkinter multi-line Text box inside note_box (x: 100-900, y: 160-580)
+    text_widget = tk.Text(
+        note_win,
+        font=("Helvetica", 14),
+        wrap="word",            # Automatically wraps full words at the right edge
+        bd=0,                   # Removes default Tkinter border so it blends with note_box
+        highlightthickness=0,   # Removes focus ring
+        bg="white",
+        fg="black"
+    )
+    text_widget.place(x=110, y=170, width=780, height=400)
+    
+    # Status message for user feedback
+    status_msg = Text(Point(500, 670), "")
+    status_msg.setSize(12)
+    status_msg.setTextColor("green")
+    status_msg.draw(note_win)
+    
+    create_buttons(105, 30, "light blue", 300, 630, "Save Note", note_win)
+    create_buttons(100, 30, "light blue", 700, 630, "Back", note_win)
+
+    while True:
+        try:
+            click = note_win.getMouse()
+        except GraphicsError:
+            break  # User closed the window
+
+        cx, cy = click.getX(), click.getY()
+
+        # Clicked "Save Note" button (centered at 300, 630; width 105, height 30)
+        if 247.5 <= cx <= 352.5 and 615 <= cy <= 645:
+            title = title_entry.getText().strip() or "Untitled Note"
+            # "1.0" = line 1, char 0; "end-1c" = everything except the trailing auto-newline
+            full_note = text_widget.get("1.0", "end-1c").strip()
+            
+            if full_note:
+                with open("study_notes.txt", "a", encoding="utf-8") as f:
+                    f.write(f"=== {title} ===\n{full_note}\n\n")
+                status_msg.setTextColor("green")
+                status_msg.setText(f"Saved '{title}'!")
+            else:
+                status_msg.setTextColor("red")
+                status_msg.setText("Cannot save an empty note.")
+
+        # Clicked "Back" button (centered at 700, 630; width 100, height 30)
+        elif 650 <= cx <= 750 and 615 <= cy <= 645:
+            # Remove the Tkinter widget cleanly before closing GraphWin
+            text_widget.destroy()
+            note_win.close()
+            break
+
+
+#def saved_notes_screen():
+
+
+
 # def quiz_screen():
 #     
 # 
