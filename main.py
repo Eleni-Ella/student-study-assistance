@@ -290,6 +290,7 @@ def note_screen():
         elif 650 <= cx <= 750 and 615 <= cy <= 645:
             text_widget.destroy()
             note_win.close()
+            menu_screen()
             break
 
 
@@ -386,7 +387,110 @@ def quiz_screen():
 # def level_1_screen():
 # def level_2_screen():
 # def level_3_screen():
-# def progress_screen():
+
+
+
+def progress_screen():
+    
+    progress_win = GraphWin("Study Buddy - My Progress", 1000, 700)
+    progress_win.setBackground("white")
+
+    # Title
+    title = Text(Point(500, 50), "My Learning Progress")
+    title.setSize(30)
+    title.setTextColor("purple")
+    title.setFace("times roman")
+    title.draw(progress_win)
+
+    # Read quiz results
+    results = []
+
+    try:
+        with open("quiz_results.txt", "r") as file:
+            for line in file:
+                level, score = line.strip().split(",")
+                results.append((int(level), int(score)))
+    except FileNotFoundError:
+        pass
+
+    # Calculate overall average
+    if results:
+        total_score = sum(score for level, score in results)
+        average = (total_score / (len(results) * 5)) * 100
+    else:
+        average = 0
+
+    # Display statistics
+    Text(Point(250, 140), "Quizzes Completed").draw(progress_win)
+    Text(Point(250, 180), str(len(results))).draw(progress_win)
+
+    Text(Point(500, 140), "Average Score").draw(progress_win)
+    Text(Point(500, 180), f"{average:.1f}%").draw(progress_win)
+
+    # Performance by level
+    heading = Text(Point(500, 270), "Performance by Level")
+    heading.setSize(22)
+    heading.setTextColor("purple")
+    heading.draw(progress_win)
+
+    for level in range(1, 4):
+        scores = []
+
+        for quiz_level, score in results:
+            if quiz_level == level:
+                scores.append(score)
+
+        if scores:
+            avg = sum(scores) / len(scores)
+            message = f"{avg:.1f}/5"
+        else:
+            message = "Not attempted"
+
+        y = 340 + (level - 1) * 70
+
+        Text(Point(350, y), f"Level {level}").draw(progress_win)
+
+        score_text = Text(Point(650, y), message)
+        score_text.setTextColor("purple")
+        score_text.draw(progress_win)
+
+    # Feedback
+    if not results:
+        feedback = "Take a quiz to start tracking your progress!"
+    elif average >= 80:
+        feedback = "Excellent work! Keep it up!"
+    elif average >= 60:
+        feedback = "Good job! Keep practicing!"
+    else:
+        feedback = "Keep practicing. You can improve!"
+
+    feedback_text = Text(Point(500, 570), feedback)
+    feedback_text.setTextColor("green")
+    feedback_text.draw(progress_win)
+
+    # Back button
+    back = Rectangle(Point(420, 620), Point(580, 660))
+    back.setFill("light blue")
+    back.draw(progress_win)
+
+    back_text = Text(Point(500, 640), "Back to Menu")
+    back_text.draw(progress_win)
+
+    # Handle button click
+    while True:
+        try:
+            click = progress_win.getMouse()
+        except GraphicsError:
+            break
+
+        x = click.getX()
+        y = click.getY()
+
+        if 420 <= x <= 580 and 620 <= y <= 660:
+            progress_win.close()
+            menu_screen()
+            return
+
 
 
 # Starts the program by displaying the welcome screen and then the main menu.
