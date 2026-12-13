@@ -1,9 +1,11 @@
 
 from graphics import *
 import tkinter as tk
+from question_bank import questions
+import time
 
 
-
+student_progress={}
 # Creates a rectangular button and places its label in the center.
 def create_buttons(width, height, color, xloc, yloc, label, win):
     rec = Rectangle(Point(xloc - width//2, yloc - height//2),
@@ -18,7 +20,7 @@ def create_buttons(width, height, color, xloc, yloc, label, win):
     text.setSize(18)
     text.draw(win)
 
-    return rec
+    return rec, text
 
 
 
@@ -60,52 +62,8 @@ def welcome_screen():
 
     welcome_win.close()
 
-
-<<<<<<< HEAD
-        elif 424.5 <= x <= 575.5 and 570 <= y <= 630:
-            quiz_win.close()
-            level_2_screen()
-            return
-        
-        elif 724.5 <= x <= 875.5 and 570 <= y <= 630:
-            quiz_win.close()
-            level_3_screen()
-            return
-    
-def level_1_screen():
-    level_1_win = GraphWin("Level 1", 1000,700)
-    level_1_win.setBackground("white")
-    questions = {1: { "question":"What do you need to do to create a copy of someone else's repository in your GitHub account?", "A":"Add", "B":"Pull","C":"Fork","D":"Commit", "Answer": "C"}}
-    locations = {
-        "A": Point(300, 150),
-        "B": Point(300, 300),
-        "C": Point(300, 450),
-        "D": Point(300, 600)}
-    boxes = {
-    "A": Rectangle(Point(190, 140), Point(210, 160)),
-    "B": Rectangle(Point(190, 290), Point(210, 310)),
-    "C": Rectangle(Point(190, 440), Point(210, 460)),
-    "D": Rectangle(Point(190, 590), Point(210, 610))
-}
-    question_text = Text(Point(500, 100), questions[1]["question"])
-    question_text.setSize(12)
-    question_text.draw(level_1_win)
-    for choice in boxes:
-        boxes[choice].draw(level_1_win)
-        
-        answer_text = Text(locations[choice],
-                           choice + ". " + questions[1][choice])
-        answer_text.setSize(12)
-        answer_text.draw(level_1_win)
-    
-    buttons = []
-    buttons.append(create_buttons(150, 60, "light blue", 875, 645, "Next", level_1_win))
-#def level_2():
-#def level_3():
-    
-=======
 # Displays the main menu and opens the feature selected by the user.
->>>>>>> 711495e9c012561ac1ad45647849774f5b70502c
+
 def menu_screen():
     win = GraphWin("Study Buddy", 1000, 700)
 
@@ -145,7 +103,7 @@ def menu_screen():
 
         elif 275 <= x <= 525 and 470 <= y <= 530:
             win.close()
-            #progress_screen()
+            progress_screen()
             return
 
 def note_screen():
@@ -354,6 +312,8 @@ def saved_notes_screen():
 # Displays three quiz levels and opens the level selected by the user.
 def quiz_screen():
     quiz_win = GraphWin("Quiz", 1000, 700)
+    background = Image(Point(500, 350), "Quiz_Background.png")
+    background.draw(quiz_win)
 
     # Creates three buttons to let the user choose a quiz difficulty level.
     buttons = []
@@ -369,35 +329,184 @@ def quiz_screen():
 
         if 124.5 <= x <= 275.5 and 570 <= y <= 630:
             quiz_win.close()
-            #level_1_screen()
+            level_screen("Level 1")
             return
 
         elif 424.5 <= x <= 575.5 and 570 <= y <= 630:
             quiz_win.close()
-            #level_2_screen()
+            level_screen("Level 2")
             return
 
         elif 724.5 <= x <= 875.5 and 570 <= y <= 630:
             quiz_win.close()
-            #level_3_screen()
+            level_screen("Level 3")
             return
+def level_screen(level):
+    level_win = GraphWin("level", 1000,700)
+    level_win.setBackground("white")
+    create_buttons(150, 60, "light blue", 875, 645,
+                   "Next", level_win)
+    #intiallizing the correct ounter
+    progress=0
+    #starting the timer
+    start_time=time.time()
+    #for the level choosen choose loop through thequestion
+    for question_number in questions[level]:
+        current_question = questions[level][question_number]
+        # display the choosen question
+        question_text = Text(Point(500, 100), current_question["question"])
+        question_text.setSize(12)
+        question_text.draw(level_win)
 
+        buttons = []
 
-# def level_1_screen():
-# def level_2_screen():
-# def level_3_screen():
-# def progress_screen():
+        #create answer buttons
+        for choice in ["A", "B", "C", "D"]:
+            
 
+            if choice == "A":
+                y = 200
+            elif choice == "B":
+                y = 300
+            elif choice == "C":
+                y = 400
+            elif choice == "D":
+                y = 500
 
+            button = create_buttons(600, 60, "light blue", 500, y,
+                                    choice + ". " + current_question[choice],
+                                    level_win)
+
+            buttons.append(button)
+
+        # wait for a mouse click
+        while True:
+            pt = level_win.getMouse()
+            x = pt.getX()
+            y = pt.getY()
+            #To store what was selected answer
+            if 200 <= x <= 800 and 170 <= y <= 230:
+                selected_answer = "A"
+                break
+
+            elif 200 <= x <= 800 and 270 <= y <= 330:
+                selected_answer = "B"
+                break
+
+            elif 200 <= x <= 800 and 370 <= y <= 430:
+                selected_answer = "C"
+                break
+
+            elif 200 <= x <= 800 and 470 <= y <= 530:
+                selected_answer = "D"
+                break
+        #compare the selected answer with correct answer and give feed back
+        if selected_answer == current_question["Answer"]:
+            progress += 1
+            feedback = Text(Point(500, 570), "Correct!")
+            feedback.setTextColor("green")
+        else:
+            feedback = Text(Point(500, 570), "Incorrect! Correct answer: " + current_question["Answer"])
+            feedback.setTextColor("red")
+        feedback.setSize(18)
+        feedback.draw(level_win)
+        # wait until the next button is clicked
+        while True:
+            pt = level_win.getMouse()
+            x = pt.getX()
+            y = pt.getY()
+
+            if 800 <= x <= 950 and 615 <= y <= 675:
+                break
+
+        #remove the current question and feedback
+        feedback.undraw()
+        question_text.undraw()
+
+        #remove the answer buttons
+        for rec, text in buttons:
+            rec.undraw()
+            text.undraw()
+    #calculate the total time 
+    end_time = time.time()
+    total_time = int(end_time - start_time)
+    minutes = total_time // 60
+    seconds = total_time % 60
+    #store the time and progress
+    student_progress[level] = {
+        "progress": progress,
+        "minutes": minutes,
+        "seconds": seconds
+    }
+    
+     # Close Level window
+    level_win.close()
+
+  
+
+def progress_screen():
+    #create the progress window
+    progress_win = GraphWin("Progress", 1000, 700)
+    progress_win.setBackground("white")
+    #create the title 
+    title = Text(Point(500, 50), "Student Progress")
+    title.setSize(24)
+    title.draw(progress_win)
+    #loop through each level
+    for level in ["Level 1", "Level 2", "Level 3"]:
+        #assign x location for each level
+        if level == "Level 1":
+            x = 200
+        elif level == "Level 2":
+            x = 500
+        elif level == "Level 3":
+            x = 800
+        #display the level title on the progress screen
+        level_title = Text(Point(x, 150), level)
+        level_title.setSize(20)
+        level_title.draw(progress_win)
+        #display the stored student progress if the level is completed
+        if level in student_progress:
+            progress = student_progress[level]["progress"]
+            minutes = student_progress[level]["minutes"]
+            seconds = student_progress[level]["seconds"]
+
+            score = Text(Point(x, 250), f"Score: {progress}/ 5")
+            score.draw(progress_win)
+
+            time_taken = Text(Point(x, 350),
+                              f"Time: {minutes} min {seconds} sec")
+            time_taken.draw(progress_win)
+
+            percentage = Text(Point(x, 450),
+                              f"Percentage: {progress / 5 * 100}%")
+            percentage.draw(progress_win)
+        #display this if the level hasn't been completed
+        else:
+            message = Text(Point(x, 250), "Not completed yet")
+            message.draw(progress_win)
+    #create the back to menu button
+    create_buttons(200, 60, "light blue", 500, 620,
+               "Back to Menu", progress_win)
+    #wait for click on back to menu button 
+    while True:
+        pt = progress_win.getMouse()
+        x = pt.getX()
+        y = pt.getY()
+        #close and return to main menu
+        if 400 <= x <= 600 and 590 <= y <= 650:
+            progress_win.close()
+            return
 # Starts the program by displaying the welcome screen and then the main menu.
 def main():
     welcome_screen()
-    menu_screen()
-<<<<<<< HEAD
-    note_screen()
-    quiz_screen()
-    level_1_screen()
-
+    while True:
+        menu_screen()
+#     note_screen()
+#     quiz_screen()
+#     progress, minutes, seconds = level_1_screen()
+#     progress_screen(progress, minutes, seconds)
+# 
 
     
 
@@ -405,12 +514,6 @@ def main():
 
 
 
-
-
-
-
-=======
->>>>>>> 711495e9c012561ac1ad45647849774f5b70502c
 
 
 if __name__ == "__main__":
