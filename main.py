@@ -65,16 +65,6 @@ def welcome_screen():
 
 
 
-        elif 424.5 <= x <= 575.5 and 570 <= y <= 630:
-            quiz_win.close()
-            level_2_screen()
-            return
-        
-        elif 724.5 <= x <= 875.5 and 570 <= y <= 630:
-            quiz_win.close()
-            level_3_screen()
-            return
-    
 
 
 # Displays the main menu and opens the feature selected by the user.
