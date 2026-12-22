@@ -346,7 +346,7 @@ def level_screen(level):
     level_win.setBackground("white")
     create_buttons(150, 60, "light blue", 875, 645,
                    "Next", level_win)
-    #intiallizing the correct ounter
+    #intiallizing the correct counter
     progress=0
     #starting the timer
     start_time=time.time()
